@@ -3,10 +3,11 @@ package config
 import (
 	"errors"
 	"fmt"
-	"go-foodie-kit/logger"
 	"os"
 	"regexp"
 	"strings"
+
+	"github.com/akwei/go-foodie-kit/logger"
 
 	"github.com/spf13/viper"
 	"go.uber.org/zap"
@@ -15,8 +16,8 @@ import (
 // Loader 配置加载器，提供通用的配置加载功能
 // 支持多环境配置、环境变量占位符替换等功能
 type Loader struct {
-	configDir string // 配置文件目录路径
-	env       string // 环境标识（如 dev、test、prod）
+	configDir string       // 配置文件目录路径
+	env       string       // 环境标识（如 dev、test、prod）
 	viper     *viper.Viper // 底层 viper 配置实例
 }
 
@@ -30,7 +31,8 @@ type Loader struct {
 //   - *Loader: 配置加载器实例
 //
 // 使用示例:
-//   loader := NewLoader("./config", "dev")
+//
+//	loader := NewLoader("./config", "dev")
 func NewLoader(configDir string, env string) *Loader {
 	// 获取环境变量（如果未设置，则不加载环境特定配置）
 
@@ -103,8 +105,9 @@ func (l *Loader) Load() (*viper.Viper, error) {
 //
 // 注意: 此方法返回的 viper 实例已经加载了所有配置文件，可以直接使用
 // 使用示例:
-//   v := loader.GetViper()
-//   dbHost := v.GetString("database.host")
+//
+//	v := loader.GetViper()
+//	dbHost := v.GetString("database.host")
 func (l *Loader) GetViper() *viper.Viper {
 	return l.viper
 }
@@ -273,7 +276,8 @@ func (l *Loader) expandString(s string, re *regexp.Regexp) string {
 //   - 密钥字段: 只显示前4个字符，其余用 *** 替代
 //
 // 使用示例:
-//   loader.LogConfig(v)
+//
+//	loader.LogConfig(v)
 func (l *Loader) LogConfig(v *viper.Viper) {
 	if v == nil {
 		return

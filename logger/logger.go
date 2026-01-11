@@ -46,14 +46,14 @@ func DefaultInit() {
 //
 // 参数:
 //   - level: 日志级别，支持以下值：
-//     * "debug": 调试级别，包含所有日志（包括 Debug、Info、Warn、Error）
-//     * "info": 信息级别，包含 Info、Warn、Error 日志
-//     * "warn": 警告级别，包含 Warn、Error 日志
-//     * "error": 错误级别，只包含 Error 日志
+//   - "debug": 调试级别，包含所有日志（包括 Debug、Info、Warn、Error）
+//   - "info": 信息级别，包含 Info、Warn、Error 日志
+//   - "warn": 警告级别，包含 Warn、Error 日志
+//   - "error": 错误级别，只包含 Error 日志
 //     如果传入其他值，默认使用 "info" 级别
 //   - environment: 环境标识，用于选择日志格式：
-//     * "local" 或 "dev": 使用 Console 格式（易读，适合本地开发调试）
-//     * "test" 或 "prod": 使用 JSON 格式（结构化，适合部署环境和日志收集系统）
+//   - "local" 或 "dev": 使用 Console 格式（易读，适合本地开发调试）
+//   - "test" 或 "prod": 使用 JSON 格式（结构化，适合部署环境和日志收集系统）
 //
 // 特性:
 //   - Debug 级别日志会自动启用采样（每秒前100条，之后每100条记录1条），防止日志过多
@@ -62,9 +62,10 @@ func DefaultInit() {
 //   - 时间格式使用 ISO8601 标准格式
 //
 // 使用示例:
-//   logger.Init("info", "dev")  // 开发环境，Info 级别
-//   logger.Init("debug", "local")  // 本地环境，Debug 级别
-//   logger.Init("warn", "prod")  // 生产环境，Warn 级别
+//
+//	logger.Init("info", "dev")  // 开发环境，Info 级别
+//	logger.Init("debug", "local")  // 本地环境，Debug 级别
+//	logger.Init("warn", "prod")  // 生产环境，Warn 级别
 func Init(level string, environment string) {
 	var zapLevel zapcore.Level
 	switch level {
@@ -156,7 +157,8 @@ func Sync() {
 //   - fields: 可选的字段列表，用于添加上下文信息
 //
 // 使用示例:
-//   logger.Info("User logged in", zap.String("user_id", "123"), zap.String("ip", "192.168.1.1"))
+//
+//	logger.Info("User logged in", zap.String("user_id", "123"), zap.String("ip", "192.168.1.1"))
 func Info(msg string, fields ...zap.Field) {
 	log.Info(msg, fields...)
 }
@@ -168,7 +170,8 @@ func Info(msg string, fields ...zap.Field) {
 //
 // 注意: 只有在日志级别设置为 debug 时才会输出
 // 使用示例:
-//   logger.Debug("Processing request", zap.String("request_id", "req-123"))
+//
+//	logger.Debug("Processing request", zap.String("request_id", "req-123"))
 func Debug(msg string, fields ...zap.Field) {
 	log.Debug(msg, fields...)
 }
@@ -179,7 +182,8 @@ func Debug(msg string, fields ...zap.Field) {
 //   - fields: 可选的字段列表，用于添加上下文信息
 //
 // 使用示例:
-//   logger.Warn("Rate limit approaching", zap.Int("current_rate", 90), zap.Int("limit", 100))
+//
+//	logger.Warn("Rate limit approaching", zap.Int("current_rate", 90), zap.Int("limit", 100))
 func Warn(msg string, fields ...zap.Field) {
 	log.Warn(msg, fields...)
 }
@@ -191,7 +195,8 @@ func Warn(msg string, fields ...zap.Field) {
 //
 // 注意: 错误级别的日志会自动包含堆栈跟踪信息
 // 使用示例:
-//   logger.Error("Failed to connect to database", zap.Error(err), zap.String("host", "localhost"))
+//
+//	logger.Error("Failed to connect to database", zap.Error(err), zap.String("host", "localhost"))
 func Error(msg string, fields ...zap.Field) {
 	log.Error(msg, fields...)
 }
@@ -203,7 +208,8 @@ func Error(msg string, fields ...zap.Field) {
 //
 // 注意: 调用此方法后程序会立即退出（os.Exit(1)）
 // 使用示例:
-//   logger.Fatal("Critical error, cannot continue", zap.Error(err))
+//
+//	logger.Fatal("Critical error, cannot continue", zap.Error(err))
 func Fatal(msg string, fields ...zap.Field) {
 	log.Fatal(msg, fields...)
 }
@@ -222,9 +228,10 @@ func Fatal(msg string, fields ...zap.Field) {
 //   - 例如：123.456ms 会输出为 "123.46ms"
 //
 // 使用示例:
-//   start := time.Now()
-//   // ... 执行一些操作 ...
-//   logger.Info("Operation completed", logger.DurationMs(time.Since(start)))
+//
+//	start := time.Now()
+//	// ... 执行一些操作 ...
+//	logger.Info("Operation completed", logger.DurationMs(time.Since(start)))
 func DurationMs(d time.Duration) zap.Field {
 	ms := float64(d) / float64(time.Millisecond)
 	return zap.String("duration_ms", fmt.Sprintf("%.2fms", ms))

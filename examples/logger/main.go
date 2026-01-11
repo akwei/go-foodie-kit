@@ -1,7 +1,7 @@
 package main
 
 import (
-	"go-foodiekit/logger"
+	"github.com/akwei/go-foodie-kit/logger"
 )
 
 func main() {

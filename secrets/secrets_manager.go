@@ -4,8 +4,9 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"go-foodie-kit/logger"
 	"os"
+
+	"github.com/akwei/go-foodie-kit/logger"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/secretsmanager"
@@ -32,9 +33,9 @@ type SysAwsConfig struct {
 // 返回:
 //   - error: 如果加载失败，返回错误信息
 //     可能的错误包括：
-//     * 无法连接到 AWS Secrets Manager
-//     * 密钥不存在或无权访问
-//     * 密钥值不是有效的 JSON 格式
+//   - 无法连接到 AWS Secrets Manager
+//   - 密钥不存在或无权访问
+//   - 密钥值不是有效的 JSON 格式
 //
 // 密钥格式要求:
 //   - Secrets Manager 中的密钥值必须是 JSON 格式的字符串
@@ -47,15 +48,16 @@ type SysAwsConfig struct {
 //   - 支持密钥的集中管理和轮换
 //
 // 使用示例:
-//   cfg, err := config.LoadAWSConfigFromEnv(ctx)
-//   if err != nil {
-//       return err
-//   }
-//   err = secrets.LoadSecretsFromManager(ctx, cfg, "prod/database/credentials")
-//   if err != nil {
-//       log.Fatal(err)
-//   }
-//   // 之后可以通过 os.Getenv("DB_HOST") 访问加载的环境变量
+//
+//	cfg, err := config.LoadAWSConfigFromEnv(ctx)
+//	if err != nil {
+//	    return err
+//	}
+//	err = secrets.LoadSecretsFromManager(ctx, cfg, "prod/database/credentials")
+//	if err != nil {
+//	    log.Fatal(err)
+//	}
+//	// 之后可以通过 os.Getenv("DB_HOST") 访问加载的环境变量
 func LoadSecretsFromManager(ctx context.Context, cfg aws.Config, secretName string) error {
 	if secretName == "" {
 		return nil
@@ -119,9 +121,10 @@ func getSecretValue(ctx context.Context, client *secretsmanager.Client, secretNa
 //   - bool: true 表示启用了 Secrets Manager，false 表示未启用
 //
 // 使用示例:
-//   if secrets.IsEnabled() {
-//       // 加载密钥
-//   }
+//
+//	if secrets.IsEnabled() {
+//	    // 加载密钥
+//	}
 func IsEnabled() bool {
 	return os.Getenv("AWS_SECRETSMANAGER_ENABLED") == "true"
 }
@@ -133,10 +136,11 @@ func IsEnabled() bool {
 //   - string: 密钥名称，如果环境变量未设置则返回空字符串
 //
 // 使用示例:
-//   secretName := secrets.GetSecretName()
-//   if secretName != "" {
-//       err := secrets.LoadSecretsFromManager(ctx, cfg, secretName)
-//   }
+//
+//	secretName := secrets.GetSecretName()
+//	if secretName != "" {
+//	    err := secrets.LoadSecretsFromManager(ctx, cfg, secretName)
+//	}
 func GetSecretName() string {
 	return os.Getenv("SECRET_NAME")
 }

@@ -84,8 +84,9 @@ func GetLocalIP() (string, error) {
 //   - 服务注册和发现
 //
 // 使用示例:
-//   nodeInfo := NewServerNodeInfo("192.168.1.1:8080")
-//   logger.Info("Server started", zap.String("instance_id", nodeInfo.InstanceId), zap.String("address", nodeInfo.Address))
+//
+//	nodeInfo := NewServerNodeInfo("192.168.1.1:8080")
+//	logger.Info("Server started", zap.String("instance_id", nodeInfo.InstanceId), zap.String("address", nodeInfo.Address))
 func NewServerNodeInfo(address string) *ServerNodeInfo {
 	return &ServerNodeInfo{
 		InstanceId: uuid.New().String(),

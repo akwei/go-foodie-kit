@@ -11,9 +11,10 @@ import "sync"
 //   - V: 值的类型，可以是任意类型（any）
 //
 // 使用示例:
-//   m := syncmap.NewTypedMap[string, int]()
-//   m.Store("key", 123)
-//   value, ok := m.Load("key")
+//
+//	m := syncmap.NewTypedMap[string, int]()
+//	m.Store("key", 123)
+//	value, ok := m.Load("key")
 type TypedMap[K comparable, V any] struct {
 	m sync.Map // 底层 sync.Map 实例
 }
@@ -29,8 +30,9 @@ type TypedMap[K comparable, V any] struct {
 //   - *TypedMap[K, V]: 新的 TypedMap 实例
 //
 // 使用示例:
-//   m := syncmap.NewTypedMap[string, int]()
-//   userMap := syncmap.NewTypedMap[int, *User]()
+//
+//	m := syncmap.NewTypedMap[string, int]()
+//	userMap := syncmap.NewTypedMap[int, *User]()
 func NewTypedMap[K comparable, V any]() *TypedMap[K, V] {
 	return &TypedMap[K, V]{}
 }
@@ -44,8 +46,9 @@ func NewTypedMap[K comparable, V any]() *TypedMap[K, V] {
 //   - value: 要存储的值
 //
 // 使用示例:
-//   m.Store("user_id", 123)
-//   m.Store("name", "Alice")
+//
+//	m.Store("user_id", 123)
+//	m.Store("name", "Alice")
 func (m *TypedMap[K, V]) Store(key K, value V) {
 	m.m.Store(key, value)
 }
@@ -61,10 +64,11 @@ func (m *TypedMap[K, V]) Store(key K, value V) {
 //   - bool: 如果键存在返回 true，否则返回 false
 //
 // 使用示例:
-//   value, ok := m.Load("user_id")
-//   if ok {
-//       fmt.Printf("Found value: %v\n", value)
-//   }
+//
+//	value, ok := m.Load("user_id")
+//	if ok {
+//	    fmt.Printf("Found value: %v\n", value)
+//	}
 func (m *TypedMap[K, V]) Load(key K) (V, bool) {
 	val, ok := m.m.Load(key)
 	if !ok {
@@ -85,10 +89,11 @@ func (m *TypedMap[K, V]) Load(key K) (V, bool) {
 //   - bool: 如果键存在并成功删除返回 true，否则返回 false
 //
 // 使用示例:
-//   value, deleted := m.LoadAndDelete("temp_key")
-//   if deleted {
-//       fmt.Printf("Deleted value: %v\n", value)
-//   }
+//
+//	value, deleted := m.LoadAndDelete("temp_key")
+//	if deleted {
+//	    fmt.Printf("Deleted value: %v\n", value)
+//	}
 func (m *TypedMap[K, V]) LoadAndDelete(key K) (V, bool) {
 	val, ok := m.m.LoadAndDelete(key)
 	if !ok {
@@ -106,7 +111,8 @@ func (m *TypedMap[K, V]) LoadAndDelete(key K) (V, bool) {
 //   - key: 要删除的键
 //
 // 使用示例:
-//   m.Delete("old_key")
+//
+//	m.Delete("old_key")
 func (m *TypedMap[K, V]) Delete(key K) {
 	m.m.Delete(key)
 }
@@ -137,10 +143,11 @@ func (m *TypedMap[K, V]) LoadOrStore(key K, value V) (V, bool) {
 //   - 如果 f 函数中修改了 Map，可能导致死锁或不确定的行为
 //
 // 使用示例:
-//   m.Range(func(key string, value int) bool {
-//       fmt.Printf("Key: %s, Value: %d\n", key, value)
-//       return true  // 继续遍历
-//   })
+//
+//	m.Range(func(key string, value int) bool {
+//	    fmt.Printf("Key: %s, Value: %d\n", key, value)
+//	    return true  // 继续遍历
+//	})
 func (m *TypedMap[K, V]) Range(f func(key K, value V) bool) {
 	m.m.Range(func(key, value interface{}) bool {
 		return f(key.(K), value.(V))

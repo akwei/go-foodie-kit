@@ -1,4 +1,4 @@
-module go-foodie-kit
+module github.com/akwei/go-foodie-kit
 
 go 1.24
 

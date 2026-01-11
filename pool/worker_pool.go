@@ -3,10 +3,11 @@ package pool
 import (
 	"context"
 	"errors"
-	"go-foodie-kit/logger"
 	"sync"
 	"sync/atomic"
 	"time"
+
+	"github.com/akwei/go-foodie-kit/logger"
 
 	"github.com/panjf2000/ants/v2"
 	"go.uber.org/zap"
@@ -53,15 +54,16 @@ type WorkerPool struct {
 //   - 统计信息：自动统计提交、完成、拒绝、panic 等指标
 //
 // 使用示例:
-//   pool, err := NewWorkerPool(100)
-//   if err != nil {
-//       log.Fatal(err)
-//   }
-//   defer pool.Shutdown()
 //
-//   err = pool.Submit(func() {
-//       // 执行任务
-//   })
+//	pool, err := NewWorkerPool(100)
+//	if err != nil {
+//	    log.Fatal(err)
+//	}
+//	defer pool.Shutdown()
+//
+//	err = pool.Submit(func() {
+//	    // 执行任务
+//	})
 func NewWorkerPool(size int) (*WorkerPool, error) {
 	if size <= 0 {
 		return nil, ErrInvalidSize
@@ -308,8 +310,9 @@ func (w *WorkerPool) ShutdownWithTimeout(timeout time.Duration) error {
 //     如果池已释放，返回 0
 //
 // 使用示例:
-//   running := pool.Running()
-//   fmt.Printf("Currently running: %d goroutines\n", running)
+//
+//	running := pool.Running()
+//	fmt.Printf("Currently running: %d goroutines\n", running)
 func (w *WorkerPool) Running() int {
 	if w.isReleased() {
 		return 0
@@ -325,8 +328,9 @@ func (w *WorkerPool) Running() int {
 //     如果池已释放，返回 0
 //
 // 使用示例:
-//   free := pool.Free()
-//   fmt.Printf("Available goroutines: %d\n", free)
+//
+//	free := pool.Free()
+//	fmt.Printf("Available goroutines: %d\n", free)
 func (w *WorkerPool) Free() int {
 	if w.isReleased() {
 		return 0
@@ -342,8 +346,9 @@ func (w *WorkerPool) Free() int {
 //     如果池已释放，返回 0
 //
 // 使用示例:
-//   capacity := pool.Cap()
-//   fmt.Printf("Pool capacity: %d\n", capacity)
+//
+//	capacity := pool.Cap()
+//	fmt.Printf("Pool capacity: %d\n", capacity)
 func (w *WorkerPool) Cap() int {
 	if w.isReleased() {
 		return 0
@@ -359,10 +364,11 @@ func (w *WorkerPool) Cap() int {
 //     如果池已释放，返回 0
 //
 // 使用示例:
-//   waiting := pool.Waiting()
-//   if waiting > 0 {
-//       fmt.Printf("Warning: %d tasks are waiting\n", waiting)
-//   }
+//
+//	waiting := pool.Waiting()
+//	if waiting > 0 {
+//	    fmt.Printf("Warning: %d tasks are waiting\n", waiting)
+//	}
 func (w *WorkerPool) Waiting() int {
 	if w.isReleased() {
 		return 0

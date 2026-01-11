@@ -1,8 +1,9 @@
 package main
 
 import (
-	"go-foodie-kit/logger"
 	"log"
+
+	"github.com/akwei/go-foodie-kit/logger"
 
 	"go.uber.org/zap"
 )

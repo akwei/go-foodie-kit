@@ -76,9 +76,10 @@ func getPoolIndex(size int) int {
 //   - 如果池中没有可用的 slice，会分配新的 slice
 //
 // 使用示例:
-//   buf := pool.GetBytes()
-//   defer pool.PutBytes(buf)
-//   // 使用 buf...
+//
+//	buf := pool.GetBytes()
+//	defer pool.PutBytes(buf)
+//	// 使用 buf...
 func GetBytes() []byte {
 	return GetBytesWithSize(defaultBytesSize)
 }
@@ -88,9 +89,9 @@ func GetBytes() []byte {
 //
 // 参数:
 //   - size: 请求的字节切片大小（字节数）
-//     * 如果 size <= 0，返回空的字节切片
-//     * 如果 size > maxPooledSize (1MB)，直接分配新 slice，不进行池化
-//     * 如果 size < minPooledSize (64B)，使用最小的池（64B）
+//   - 如果 size <= 0，返回空的字节切片
+//   - 如果 size > maxPooledSize (1MB)，直接分配新 slice，不进行池化
+//   - 如果 size < minPooledSize (64B)，使用最小的池（64B）
 //
 // 返回:
 //   - []byte: 字节切片，长度和容量至少为请求的 size
@@ -107,8 +108,9 @@ func GetBytes() []byte {
 //   - 适合频繁分配和释放字节切片的场景
 //
 // 使用示例:
-//   buf := pool.GetBytesWithSize(1024)  // 获取 1KB 的 slice
-//   defer pool.PutBytes(buf)  // 使用完后归还到池中
+//
+//	buf := pool.GetBytesWithSize(1024)  // 获取 1KB 的 slice
+//	defer pool.PutBytes(buf)  // 使用完后归还到池中
 func GetBytesWithSize(size int) []byte {
 	if size <= 0 {
 		return make([]byte, 0)
@@ -162,9 +164,10 @@ func GetBytesWithSize(size int) []byte {
 //   - 如果 slice 包含敏感数据，归还前应该清零（虽然不强制要求）
 //
 // 使用示例:
-//   buf := pool.GetBytes()
-//   defer pool.PutBytes(buf)  // 确保归还
-//   // 使用 buf...
+//
+//	buf := pool.GetBytes()
+//	defer pool.PutBytes(buf)  // 确保归还
+//	// 使用 buf...
 func PutBytes(buf []byte) {
 	if buf == nil {
 		return
@@ -186,24 +189,24 @@ func PutBytes(buf []byte) {
 	// 重置 slice 长度但保留容量
 	// 创建一个新的 slice header，指向同一个底层数组但长度为 0
 	resetBuf := buf[:0]
-	
+
 	// 分配一个新的 *[]byte 指针，并将重置后的 slice header 复制到其中
 	// 这样确保指针指向的 slice header 包含正确的底层数组引用
 	ptr := new([]byte)
 	*ptr = resetBuf
-	
+
 	// 放回池中
 	pools[idx].Put(ptr)
 }
 
 // BytesPoolStats 字节池统计信息
 type BytesPoolStats struct {
-	PoolIndex int   // 池索引
-	Size      int   // 该池对应的 slice 大小
-	Gets      int64 // 获取次数
-	Puts      int64 // 归还次数
-	Misses    int64 // 未命中次数
-	Rejects   int64 // 拒绝次数
+	PoolIndex int     // 池索引
+	Size      int     // 该池对应的 slice 大小
+	Gets      int64   // 获取次数
+	Puts      int64   // 归还次数
+	Misses    int64   // 未命中次数
+	Rejects   int64   // 拒绝次数
 	HitRate   float64 // 命中率（如果 Gets > 0）
 }
 
@@ -223,11 +226,12 @@ type BytesPoolStats struct {
 //   - HitRate: 命中率（百分比），计算公式: (Gets - Misses) / Gets * 100
 //
 // 使用示例:
-//   stats := pool.GetBytesPoolStats()
-//   for _, stat := range stats {
-//       fmt.Printf("Pool %d (size=%d): gets=%d, puts=%d, hit_rate=%.2f%%\n",
-//           stat.PoolIndex, stat.Size, stat.Gets, stat.Puts, stat.HitRate)
-//   }
+//
+//	stats := pool.GetBytesPoolStats()
+//	for _, stat := range stats {
+//	    fmt.Printf("Pool %d (size=%d): gets=%d, puts=%d, hit_rate=%.2f%%\n",
+//	        stat.PoolIndex, stat.Size, stat.Gets, stat.Puts, stat.HitRate)
+//	}
 func GetBytesPoolStats() []BytesPoolStats {
 	stats := make([]BytesPoolStats, numPools)
 	for i := 0; i < numPools; i++ {
@@ -260,7 +264,8 @@ func GetBytesPoolStats() []BytesPoolStats {
 //
 // 注意: 此方法主要用于测试场景，生产环境不建议频繁调用
 // 使用示例:
-//   pool.ResetStats()  // 重置统计信息
+//
+//	pool.ResetStats()  // 重置统计信息
 func ResetStats() {
 	for i := 0; i < numPools; i++ {
 		atomic.StoreInt64(&gets[i], 0)
@@ -272,10 +277,10 @@ func ResetStats() {
 
 // BytesPoolTotalStats 字节池汇总统计信息
 type BytesPoolTotalStats struct {
-	TotalGets    int64   // 总获取次数
-	TotalPuts    int64   // 总归还次数
-	TotalMisses  int64   // 总未命中次数
-	TotalRejects int64   // 总拒绝次数
+	TotalGets      int64   // 总获取次数
+	TotalPuts      int64   // 总归还次数
+	TotalMisses    int64   // 总未命中次数
+	TotalRejects   int64   // 总拒绝次数
 	OverallHitRate float64 // 总体命中率
 }
 
@@ -293,9 +298,10 @@ type BytesPoolTotalStats struct {
 //   - OverallHitRate: 总体命中率（百分比），计算公式: (TotalGets - TotalMisses) / TotalGets * 100
 //
 // 使用示例:
-//   totalStats := pool.GetBytesPoolTotalStats()
-//   fmt.Printf("Total gets: %d, Total puts: %d, Overall hit rate: %.2f%%\n",
-//       totalStats.TotalGets, totalStats.TotalPuts, totalStats.OverallHitRate)
+//
+//	totalStats := pool.GetBytesPoolTotalStats()
+//	fmt.Printf("Total gets: %d, Total puts: %d, Overall hit rate: %.2f%%\n",
+//	    totalStats.TotalGets, totalStats.TotalPuts, totalStats.OverallHitRate)
 func GetBytesPoolTotalStats() BytesPoolTotalStats {
 	var totalGets, totalPuts, totalMisses, totalRejects int64
 
@@ -312,10 +318,10 @@ func GetBytesPoolTotalStats() BytesPoolTotalStats {
 	}
 
 	return BytesPoolTotalStats{
-		TotalGets:     totalGets,
-		TotalPuts:     totalPuts,
-		TotalMisses:   totalMisses,
-		TotalRejects:  totalRejects,
+		TotalGets:      totalGets,
+		TotalPuts:      totalPuts,
+		TotalMisses:    totalMisses,
+		TotalRejects:   totalRejects,
 		OverallHitRate: overallHitRate,
 	}
 }

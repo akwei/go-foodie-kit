@@ -2,7 +2,8 @@ package main
 
 import (
 	"fmt"
-	"go-foodie-kit/config"
+
+	"github.com/akwei/go-foodie-kit/config"
 )
 
 type Config struct {
