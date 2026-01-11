@@ -1,0 +1,10 @@
+# 基础配置文件（所有环境共享）
+# 支持环境变量占位符: ${VAR_NAME} 或 ${VAR_NAME:default_value}
+server:
+  port: ${SERVER_PORT:9000}
+  environment: ${ENV:dev}  # 环境：dev/test/prod，用于控制日志格式等
+  read_timeout: ${SERVER_READ_TIMEOUT:30}   # HTTP 读取超时（秒），默认 30 秒
+  write_timeout: ${SERVER_WRITE_TIMEOUT:30} # HTTP 写入超时（秒），默认 30 秒
+  idle_timeout: ${SERVER_IDLE_TIMEOUT:120}   # HTTP 空闲连接超时（秒），默认 120 秒（WebSocket 长连接需要更长）
+
+test_key: ${TEST_KEY:default_test_value}
