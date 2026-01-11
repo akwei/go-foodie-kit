@@ -1,4 +1,4 @@
-module go-foodie-kit
+module git-codecommit.cn-northwest-1.amazonaws.com.cn/v1/repos/go-foodie-kit
 
 go 1.24
 
